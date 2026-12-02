@@ -5,16 +5,25 @@
 The part where you plug in all the wires and pray.
 
 - Create a site
+
 - Create an SQL
+
 - Add an `.env` file (for Evan this is `athemath.env`)
+
 - Install `uv` (struggle bus)
+
 - Create a bare repository `~/atheweb.git`
+
 - Copy or symlink `postreceive.sh` as a post-receive hook for that Git repository.
+
 - Make sure permissions work in `public` and `protected`:
   - `chgrp` and `chmod g+s` all of `static/`, `/media`, and the repository
   - Write a simple `.htaccess` that says `Require all granted` for `/home/public`
+
 - Create a daemon using `gunicorn.sh`
+
 - Set up proxies for `static/` and `media/`
+
 - Apparently you have to install time zones manually,
   [as described here](https://members.nearlyfreespeech.net/forums/viewtopic.php?t=11631).
 
