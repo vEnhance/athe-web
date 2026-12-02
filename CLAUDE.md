@@ -20,7 +20,7 @@ Run `make help` to see all available commands:
 - `make runserver` - Development server (`runserver_plus`)
 - `make migrate` / `make migrations` - Apply / create migrations
 - `make fmt` - Run every prek hook over all files
-- `make check` - Django checks, template validation, missing-migration check
+- `make check` - Django checks, template validation, missing-migration check, ty
 - `make test` - `pytest -n auto`
 - `make ci` - fmt + check + test
 
@@ -64,18 +64,21 @@ production-only server bits (gunicorn, mysqlclient) under `[project.optional-dep
 as the `prod` extra. Development dependencies are in `[dependency-groups]` under `dev`.
 After editing either, run `uv lock` and then `make install`.
 
-The linters, formatters and type checker (**ruff**, **ty**, **djlint**, **codespell**, **prettier**, **rumdl**,
+The linters and formatters (**ruff**, **djlint**, **codespell**, **prettier**, **rumdl**,
 **zizmor**, **shellcheck**, **shfmt**) are deliberately *not* dev dependencies. prek pins
 their versions in `prek.toml` and runs them in its own isolated environments, so listing
 them in `pyproject.toml` too would just drift out of sync. Run them via `make fmt`, not
 `uv run`. Their configuration still lives in `pyproject.toml` (`[tool.ruff]`,
-`[tool.ty]`, `[tool.djlint]`, `[tool.codespell]`) and `rumdl.toml`, which the hooks read.
+`[tool.djlint]`, `[tool.codespell]`) and `rumdl.toml`, which the hooks read.
+
+The type checker **ty** is the exception. It reads the installed packages, so its version
+belongs in `uv.lock` beside theirs: it is a dev dependency, run by `make check`.
 
 ## Code Quality
 
 ### Type Checking
 
-ty, configured under `[tool.ty]` in `pyproject.toml` and run by `make fmt`. Migrations
+ty, configured under `[tool.ty]` in `pyproject.toml` and run by `make check`. Migrations
 and tests are excluded. Add type hints to new code.
 
 - Stubs come from `django-types`, not `django-stubs`; ty reads model field types from them,
@@ -157,7 +160,7 @@ Hooks are configured in `prek.toml` and installed by `make install`. They run at
 stages:
 
 - **pre-commit**: JSON/TOML/YAML validation, merge conflict and private key checks,
-  whitespace and EOF fixers, ruff format/lint, ty, djlint, prettier, rumdl, codespell, zizmor,
+  whitespace and EOF fixers, ruff format/lint, djlint, prettier, rumdl, codespell, zizmor,
   shellcheck, shfmt, `uv lock`
 - **commit-msg**: conventional commit message format
 - **pre-push**: `make fmt`, `make check`, `make test`

@@ -38,6 +38,7 @@ dev = [
     "pytest-django>=4.14.0",
     "pytest-xdist>=3.8.0",
     "pytest>=9.2.0",
+    "ty>=1.0.0",
     "werkzeug>=3.1.9",
 ]
 # ruff, djlint and codespell are deliberately not listed here: prek pins their versions
