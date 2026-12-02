@@ -75,8 +75,8 @@ them in `pyproject.toml` too would just drift out of sync. Run them via `make fm
 
 ### Type Checking
 
-ty, configured under `[tool.ty]` in `pyproject.toml` and run by `make fmt`. Migrations,
-tests, and `apps.py` are excluded. Add type hints to new code.
+ty, configured under `[tool.ty]` in `pyproject.toml` and run by `make fmt`. Migrations
+and tests are excluded. Add type hints to new code.
 
 - Stubs come from `django-types`, not `django-stubs`; ty reads model field types from them,
   but not reverse relations, so declare those on the model by hand

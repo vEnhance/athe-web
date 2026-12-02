@@ -73,7 +73,7 @@ python-version = "3.14"
 python-platform = "linux"
 
 [tool.ty.src]
-exclude = ["**/migrations", "**/test_*.py", "**/tests.py", "**/apps.py"]
+exclude = ["**/migrations", "**/tests.py", "**/tests_*.py", "**/test_*.py"]
 
 [tool.ty.rules]
 incompatible-attribute-override = "ignore"
