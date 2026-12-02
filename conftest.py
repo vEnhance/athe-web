@@ -54,7 +54,7 @@ def make_semester() -> Callable[..., Semester]:
 
     def _make(name: str = "Fall 2025", **kwargs: Any) -> Semester:
         today = timezone.localdate()
-        fields = {
+        fields: dict[str, Any] = {
             "slug": slugify(name),
             "start_date": today - timedelta(days=10),
             "end_date": today + timedelta(days=80),

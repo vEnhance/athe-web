@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 from html.parser import HTMLParser
-from typing import Any, cast
+from typing import Any
 
 from django.contrib.auth.models import User
 from django.http import HttpResponse
@@ -111,10 +111,10 @@ class AtheClient:
         return user
 
     def get(self, url: str, **kwargs: Any) -> HttpResponse:
-        return cast(HttpResponse, self.client.get(url, **kwargs))
+        return self.client.get(url, **kwargs)
 
     def post(self, url: str, data: Any = None, **kwargs: Any) -> HttpResponse:
-        return cast(HttpResponse, self.client.post(url, data or {}, **kwargs))
+        return self.client.post(url, data or {}, **kwargs)
 
     def get_ok(self, url: str, **kwargs: Any) -> HttpResponse:
         response = self.get(url, **kwargs)

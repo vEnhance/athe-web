@@ -185,31 +185,31 @@ class StudentRegistration(models.Model):
     quiz_challenge = models.CharField(
         max_length=20,
         blank=True,
-        choices=Challenge,
+        choices=Challenge.choices,
         verbose_name="How do you usually approach a challenge?",
     )
     quiz_values = models.CharField(
         max_length=20,
         blank=True,
-        choices=Value,
+        choices=Value.choices,
         verbose_name="What do you value most when working with others?",
     )
     quiz_compass = models.CharField(
         max_length=20,
         blank=True,
-        choices=Compass,
+        choices=Compass.choices,
         verbose_name="When making a decision, what guides you most?",
     )
     quiz_day_off = models.CharField(
         max_length=20,
         blank=True,
-        choices=DayOff,
+        choices=DayOff.choices,
         verbose_name="What's your ideal way to spend a day off?",
     )
     quiz_friend = models.CharField(
         max_length=20,
         blank=True,
-        choices=FriendSays,
+        choices=FriendSays.choices,
         verbose_name="How would a close friend describe you?",
     )
     house_request = models.TextField(

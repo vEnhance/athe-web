@@ -5,13 +5,8 @@ from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.models import User
 from django.db import transaction
-from django.http import (
-    Http404,
-    HttpRequest,
-    HttpResponse,
-    HttpResponseBase,
-    JsonResponse,
-)
+from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
+from django.http.response import HttpResponseBase
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -496,7 +491,7 @@ def _responses_payload(semester: Semester) -> dict[str, Any]:
         "quiz_questions": {
             name: {
                 "question": str(quiz.fields[name].label),
-                "choices": dict(quiz.fields[name].choices),  # type: ignore[attr-defined]
+                "choices": dict(quiz.fields[name].choices),
             }
             for name in QUIZ_FIELDS
         },

@@ -1,5 +1,5 @@
 import json
-from collections.abc import Iterable
+from collections.abc import Sequence
 from typing import Any, NamedTuple
 
 from django import forms
@@ -55,7 +55,7 @@ class StaffSelectionForm(forms.Form):
     )
 
 
-class RegistrationForm(UserCreationForm):  # type: ignore[type-arg]
+class RegistrationForm(UserCreationForm):
     """Base account-creation form: real name and email are required."""
 
     email = forms.EmailField(
@@ -208,7 +208,7 @@ class SearchableSelect(forms.Select):
     """
 
     def __init__(
-        self, attrs: dict[str, Any] | None = None, choices: Iterable[Any] = ()
+        self, attrs: dict[str, Any] | None = None, choices: Sequence[Any] = ()
     ) -> None:
         super().__init__({"data-tom-select": "", **(attrs or {})}, choices)
 
@@ -217,7 +217,7 @@ class SearchableSelectMultiple(forms.SelectMultiple):
     """The multi-select flavour of SearchableSelect."""
 
     def __init__(
-        self, attrs: dict[str, Any] | None = None, choices: Iterable[Any] = ()
+        self, attrs: dict[str, Any] | None = None, choices: Sequence[Any] = ()
     ) -> None:
         super().__init__({"data-tom-select": "", **(attrs or {})}, choices)
 
@@ -289,7 +289,7 @@ class SubjectInterestField(forms.Field):
         return cleaned
 
 
-class RegistrationStepForm(forms.ModelForm):  # type: ignore[type-arg]
+class RegistrationStepForm(forms.ModelForm):
     """One page of the student registration questionnaire.
 
     Every page saves on its own rather than being held in the session, so a
@@ -380,7 +380,7 @@ class IdentityStepForm(RegistrationStepForm):
         return super().save_step()
 
 
-class RosterField(forms.ModelChoiceField):  # type: ignore[type-arg]
+class RosterField(forms.ModelChoiceField):
     """The roster dropdown, labelled by Airtable name.
 
     Student.__str__ switches to the bound user's real name once a row is
@@ -391,7 +391,7 @@ class RosterField(forms.ModelChoiceField):  # type: ignore[type-arg]
         return obj.airtable_name
 
 
-class CourseChoiceField(forms.ModelChoiceField):  # type: ignore[type-arg]
+class CourseChoiceField(forms.ModelChoiceField):
     """A dropdown of classes, labelled by name alone.
 
     Course.__str__ tacks the semester on, which is just noise on a form that
@@ -402,7 +402,7 @@ class CourseChoiceField(forms.ModelChoiceField):  # type: ignore[type-arg]
         return obj.name
 
 
-class CourseChoiceMultipleField(forms.ModelMultipleChoiceField):  # type: ignore[type-arg]
+class CourseChoiceMultipleField(forms.ModelMultipleChoiceField):
     """The multi-select flavour of CourseChoiceField."""
 
     def label_from_instance(self, obj: Course) -> str:
@@ -578,11 +578,7 @@ class SortingStepForm(RegistrationStepForm):
         # choice would just be an unlabelled sixth radio button.
         for name in QUIZ_FIELDS:
             field = self.fields[name]
-            field.choices = [  # type: ignore[attr-defined]
-                choice
-                for choice in field.choices  # type: ignore[attr-defined]
-                if choice[0]
-            ]
+            field.choices = [choice for choice in field.choices if choice[0]]
 
     def quiz_fields(self) -> list[Any]:
         """The sorting questions as bound fields, for the template to loop over."""
@@ -744,7 +740,7 @@ class AssignmentUploadForm(forms.Form):
             assignments.append(Assignment(student, assigned, house))
 
         if errors:
-            raise forms.ValidationError(errors)
+            raise forms.ValidationError(errors)  # ty: ignore[invalid-argument-type]
 
         cleaned["assignments"] = assignments
         return cleaned

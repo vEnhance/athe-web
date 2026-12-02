@@ -1,5 +1,5 @@
 from collections.abc import Sequence
-from typing import Any
+from typing import TYPE_CHECKING, Any, Self
 
 from django import forms
 from django.core.files.uploadedfile import UploadedFile
@@ -47,6 +47,17 @@ class DownscaledImageField(models.ImageField):
     The work happens in the form field, so it covers the admin and any
     ModelForm but leaves rows created directly through the ORM alone.
     """
+
+    if TYPE_CHECKING:
+        # django-types declares ImageField's signature on __new__, which would
+        # otherwise reject the two extra keyword arguments.
+        def __new__(
+            cls,
+            *args: Any,
+            max_dimension: int = ...,
+            to_jpeg: bool = ...,
+            **kwargs: Any,
+        ) -> Self: ...
 
     def __init__(
         self,

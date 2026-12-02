@@ -6,7 +6,7 @@ from django.utils import timezone
 from courses.models import CLASS_ONLY_FIELDS, Course, CourseMeeting, Semester, Student
 
 
-class CourseMeetingForm(forms.ModelForm):  # type: ignore[type-arg]
+class CourseMeetingForm(forms.ModelForm):
     """Form for creating/editing course meetings."""
 
     class Meta:
@@ -53,7 +53,7 @@ LOGISTICS_FIELDS = (
 )
 
 
-class CourseUpdateForm(forms.ModelForm):  # type: ignore[type-arg]
+class CourseUpdateForm(forms.ModelForm):
     """Form for updating course details, for whoever runs the course."""
 
     class Meta:
@@ -105,7 +105,7 @@ class CourseUpdateForm(forms.ModelForm):  # type: ignore[type-arg]
                 del self.fields[name]
 
 
-class CourseLogisticsForm(forms.ModelForm):  # type: ignore[type-arg]
+class CourseLogisticsForm(forms.ModelForm):
     """One row of the bulk logistics page: where and how a class meets."""
 
     class Meta:
@@ -172,7 +172,7 @@ class BulkStudentCreationForm(forms.Form):
                 names.append(name)
 
         if errors:
-            raise forms.ValidationError(errors)
+            raise forms.ValidationError(errors)  # ty: ignore[invalid-argument-type]
 
         cleaned["students"] = names
         return cleaned

@@ -57,7 +57,7 @@ def needs_downscaling(
 
 def downscale(
     source: IO[bytes], name: str, max_dimension: int, to_jpeg: bool = True
-) -> ContentFile[bytes]:
+) -> ContentFile:
     """Re-encode an image to fit in a max_dimension box, applying EXIF rotation.
 
     With to_jpeg, the result is always a JPEG with transparency flattened onto

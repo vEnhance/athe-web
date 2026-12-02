@@ -50,16 +50,16 @@ class AwardAdmin(admin.ModelAdmin):
         """Display recipient as either student username or house name."""
         if obj.student:
             return str(obj.student)
-        return f"{obj.get_house_display()} (House)"  # type: ignore[attr-defined]
+        return f"{obj.get_house_display()} (House)"
 
-    get_recipient.short_description = "Recipient"  # type: ignore[attr-defined]
+    get_recipient.short_description = "Recipient"  # ty: ignore[missing-attribute]
 
     def save_model(
         self,
         request: HttpRequest,
         obj: Award,
         form,
-        change: bool,  # type: ignore[no-untyped-def]
+        change: bool,
     ) -> None:
         """Auto-set awarded_by to current user if not set."""
         if not obj.awarded_by:

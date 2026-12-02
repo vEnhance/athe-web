@@ -38,7 +38,7 @@ class AtheUserAdmin(UserAdmin):
         ]
 
     def make_reset_link(self, request: HttpRequest, user_id: int) -> HttpResponse:
-        if not request.user.is_superuser:  # type: ignore[attr-defined]
+        if not request.user.is_superuser:
             raise PermissionDenied
         user = get_object_or_404(User, pk=user_id)
         self.message_user(request, f"{user.username}: {reset_link(request, user)}")

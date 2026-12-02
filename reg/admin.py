@@ -15,7 +15,7 @@ from .models import (
 )
 
 
-class InviteLinkAdmin(admin.ModelAdmin):  # type: ignore[type-arg]
+class InviteLinkAdmin(admin.ModelAdmin):
     """Shared admin for invite links; subclasses supply their own editable fields."""
 
     #: Fields shown in the first fieldset, above the generated link.
@@ -93,7 +93,7 @@ class PagesDoneFilter(admin.SimpleListFilter):
         return queryset.filter(pk__in=[reg.pk for reg in matches])
 
 
-class CoursePreferenceInline(admin.TabularInline):  # type: ignore[type-arg]
+class CoursePreferenceInline(admin.TabularInline):
     model = CoursePreference
     extra = 0
     fields = ["course", "rank", "already_taken"]
@@ -101,7 +101,7 @@ class CoursePreferenceInline(admin.TabularInline):  # type: ignore[type-arg]
 
 
 @admin.register(StudentRegistration)
-class StudentRegistrationAdmin(admin.ModelAdmin):  # type: ignore[type-arg]
+class StudentRegistrationAdmin(admin.ModelAdmin):
     """Read-only-ish view of what students told us; edits belong to the student."""
 
     list_display = [

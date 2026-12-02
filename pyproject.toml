@@ -33,10 +33,8 @@ prod = [
 
 [dependency-groups]
 dev = [
-    "django-stubs-ext>=5.2.9,<6.0",
-    "django-stubs>=5.2.9,<6.0",
+    "django-types>=0.24.0",
     "prek>=0.5.10",
-    "pyright>=1.1.414",
     "pytest-django>=4.14.0",
     "pytest-xdist>=3.8.0",
     "pytest>=9.2.0",
@@ -69,66 +67,20 @@ ignore = ["RUF012"]
 "**/tests.py" = ["S101"]
 "**/test_*.py" = ["S101"]
 
-[tool.pyright]
-enableTypeIgnoreComments = true
-exclude = ["**/node_modules", "**/typings", "**/__pycache__", ".git", "venv", ".venv", "**/migrations", "**/test_*.py", "**/tests.py", "**/apps.py"]
-pythonPlatform = "Linux"
-pythonVersion = "3.14"
-typeCheckingMode = "basic"
-useLibraryCodeForTypes = true
+[tool.ty.environment]
+extra-paths = ["typings"]
+python-version = "3.14"
+python-platform = "linux"
 
-reportAssertAlwaysTrue = "error"
-reportCallInDefaultInitializer = "warning"
-reportConstantRedefinition = "none"
-reportDuplicateImport = "error"
-reportFunctionMemberAccess = "none"
-reportGeneralTypeIssues = "error"
-reportImplicitStringConcatenation = "none"
-reportImportCycles = "none"
-reportIncompatibleMethodOverride = "none"
-reportIncompatibleVariableOverride = "none"
-reportIncompleteStub = "none"
-reportInvalidStringEscapeSequence = "error"
-reportInvalidTypeVarUse = "warning"
-reportMissingImports = "error"
-reportMissingModuleSource = "warning"
-reportMissingTypeArgument = false
-reportMissingTypeStubs = false
-reportOptionalCall = "error"
-reportOptionalContextManager = "error"
-reportOptionalIterable = "error"
-reportOptionalMemberAccess = "error"
-reportOptionalOperand = "error"
-reportOptionalSubscript = "error"
-reportOverlappingOverload = "error"
-reportPrivateUsage = "error"
-reportPropertyTypeMismatch = "error"
-reportSelfClsParameterName = "warning"
-reportTypedDictNotRequiredAccess = "warning"
-reportUnboundVariable = "error"
-reportUndefinedVariable = "error"
-reportUnknownArgumentType = "none"
-reportUnknownMemberType = "none"
-reportUnknownParameterType = "error"
-reportUnknownVariableType = "none"
-reportUnnecessaryCast = "error"
-reportUnnecessaryComparison = "error"
-reportUnnecessaryIsInstance = "error"
-reportUntypedBaseClass = "none"
-reportUntypedClassDecorator = "none"
-reportUntypedFunctionDecorator = "none"
-reportUntypedNamedTuple = "error"
-reportUnusedCallResult = "none"
-reportUnusedClass = "error"
-reportUnusedCoroutine = "error"
-reportUnusedFunction = "error"
-reportUnusedImport = "warning"
-reportUnusedVariable = "error"
-reportWildcardImportFromLibrary = "warning"
-strictDictionaryInference = false
-strictListInference = false
-strictParameterNoneValue = false
-strictSetInference = false
+[tool.ty.src]
+exclude = ["**/migrations", "**/test_*.py", "**/tests.py", "**/apps.py"]
+
+[tool.ty.rules]
+incompatible-attribute-override = "ignore"
+incompatible-method-override = "ignore"
+incompatible-mutable-override = "ignore"
+unused-ignore-comment = "error"
+unused-type-ignore-comment = "error"
 
 [tool.codespell]
 skip = "*/migrations/*.py,uv.lock,fixtures/staff-snapshot-fa25.json,fixtures/course-snapshot-fa25.json"

@@ -20,7 +20,7 @@ Run `make help` to see all available commands:
 - `make runserver` - Development server (`runserver_plus`)
 - `make migrate` / `make migrations` - Apply / create migrations
 - `make fmt` - Run every prek hook over all files
-- `make check` - Django checks, template validation, missing-migration check, pyright
+- `make check` - Django checks, template validation, missing-migration check
 - `make test` - `pytest -n auto`
 - `make ci` - fmt + check + test
 
@@ -64,19 +64,27 @@ production-only server bits (gunicorn, mysqlclient) under `[project.optional-dep
 as the `prod` extra. Development dependencies are in `[dependency-groups]` under `dev`.
 After editing either, run `uv lock` and then `make install`.
 
-The linters and formatters (**ruff**, **djlint**, **codespell**, **prettier**, **rumdl**,
+The linters, formatters and type checker (**ruff**, **ty**, **djlint**, **codespell**, **prettier**, **rumdl**,
 **zizmor**, **shellcheck**, **shfmt**) are deliberately *not* dev dependencies. prek pins
 their versions in `prek.toml` and runs them in its own isolated environments, so listing
 them in `pyproject.toml` too would just drift out of sync. Run them via `make fmt`, not
 `uv run`. Their configuration still lives in `pyproject.toml` (`[tool.ruff]`,
-`[tool.djlint]`, `[tool.codespell]`) and `rumdl.toml`, which the hooks read.
+`[tool.ty]`, `[tool.djlint]`, `[tool.codespell]`) and `rumdl.toml`, which the hooks read.
 
 ## Code Quality
 
 ### Type Checking
 
-pyright in basic mode, configured in `pyproject.toml`. Migrations, tests, and `apps.py` are
-excluded. Add type hints to new code and run `make check` to verify.
+ty, configured under `[tool.ty]` in `pyproject.toml` and run by `make fmt`. Migrations,
+tests, and `apps.py` are excluded. Add type hints to new code.
+
+- Stubs come from `django-types`, not `django-stubs`; ty reads model field types from them,
+  but not reverse relations, so declare those on the model by hand
+  (`courses: "RelatedManager[Course]"`, importing from `django.db.models.manager`)
+- Class-based views are not generic in `django-types`: annotate `object: Foo` on the view
+  and narrow `self.get_object()` with `assert isinstance` where the model type matters
+- Suppress with `# ty: ignore[rule]`; mypy-style `# type: ignore[code]` is not honored
+- `typings/` holds local stubs for untyped packages (currently `markdownfield`)
 
 ### Linting and Formatting
 
@@ -149,7 +157,7 @@ Hooks are configured in `prek.toml` and installed by `make install`. They run at
 stages:
 
 - **pre-commit**: JSON/TOML/YAML validation, merge conflict and private key checks,
-  whitespace and EOF fixers, ruff format/lint, djlint, prettier, rumdl, codespell, zizmor,
+  whitespace and EOF fixers, ruff format/lint, ty, djlint, prettier, rumdl, codespell, zizmor,
   shellcheck, shfmt, `uv lock`
 - **commit-msg**: conventional commit message format
 - **pre-push**: `make fmt`, `make check`, `make test`
