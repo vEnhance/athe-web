@@ -13,7 +13,7 @@ User = get_user_model()
 class Command(BaseCommand):
     help = "Generate 20 sample students for Fall Session 2025"
 
-    def add_arguments(self, parser):  # type: ignore[no-untyped-def]
+    def add_arguments(self, parser):
         parser.add_argument(
             "--count",
             type=int,
@@ -91,7 +91,7 @@ class Command(BaseCommand):
                     continue
 
                 # Create user with a default password
-                user = User.objects.create_user(  # type: ignore[attr-defined]
+                user = User.objects.create_user(
                     username=username,
                     email=email,
                     password="athemath2025",  # Default password for all test users

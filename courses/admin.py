@@ -34,13 +34,13 @@ class CourseMeetingInline(admin.TabularInline):
 
 
 @admin.action(description="Activate Discord reminders for these classes")
-def enable_discord_reminders(modeladmin, request, queryset):  # type: ignore
+def enable_discord_reminders(modeladmin, request, queryset):
     updated = queryset.update(discord_reminders_enabled=True)
     modeladmin.message_user(request, f"{updated} classes updated.")
 
 
 @admin.action(description="Deactivate Discord reminders for these classes")
-def disable_discord_reminders(modeladmin, request, queryset):  # type: ignore
+def disable_discord_reminders(modeladmin, request, queryset):
     updated = queryset.update(discord_reminders_enabled=False)
     modeladmin.message_user(request, f"{updated} classes updated.")
 
@@ -68,17 +68,17 @@ class CourseKindAdmin(admin.ModelAdmin):
     filter_horizontal = ("students", "student_organizers")
     inlines = [CourseMeetingInline]
 
-    def get_queryset(self, request):  # type: ignore
+    def get_queryset(self, request):
         return super().get_queryset(request).filter(kind=self.kind)
 
-    def save_model(self, request, obj, form, change):  # type: ignore
+    def save_model(self, request, obj, form, change):
         obj.kind = self.kind
         super().save_model(request, obj, form, change)
 
-    def formfield_for_manytomany(self, db_field, request, **kwargs):  # type: ignore
+    def formfield_for_manytomany(self, db_field, request, **kwargs):
         """Filter students to only show students from the course's semester."""
         if db_field.name in ("students", "student_organizers"):
-            course_id = request.resolver_match.kwargs.get("object_id")  # type: ignore[attr-defined]
+            course_id = request.resolver_match.kwargs.get("object_id")
             if course_id:
                 try:
                     course = Course.objects.get(pk=course_id)
@@ -112,25 +112,25 @@ class OfficeHoursAdmin(CourseKindAdmin):
 
 # Admin actions for changing student houses
 @admin.action(description="Assign selected students to Blob house")
-def assign_to_blob(modeladmin, request, queryset):  # type: ignore
+def assign_to_blob(modeladmin, request, queryset):
     updated = queryset.update(house=Student.House.BLOB)
     modeladmin.message_user(request, f"{updated} student(s) assigned to Blob house.")
 
 
 @admin.action(description="Assign selected students to Cat house")
-def assign_to_cat(modeladmin, request, queryset):  # type: ignore
+def assign_to_cat(modeladmin, request, queryset):
     updated = queryset.update(house=Student.House.CAT)
     modeladmin.message_user(request, f"{updated} student(s) assigned to Cat house.")
 
 
 @admin.action(description="Assign selected students to Owl house")
-def assign_to_owl(modeladmin, request, queryset):  # type: ignore
+def assign_to_owl(modeladmin, request, queryset):
     updated = queryset.update(house=Student.House.OWL)
     modeladmin.message_user(request, f"{updated} student(s) assigned to Owl house.")
 
 
 @admin.action(description="Assign selected students to Red Panda house")
-def assign_to_red_panda(modeladmin, request, queryset):  # type: ignore
+def assign_to_red_panda(modeladmin, request, queryset):
     updated = queryset.update(house=Student.House.RED_PANDA)
     modeladmin.message_user(
         request, f"{updated} student(s) assigned to Red Panda house."
@@ -138,7 +138,7 @@ def assign_to_red_panda(modeladmin, request, queryset):  # type: ignore
 
 
 @admin.action(description="Assign selected students to Bunny house")
-def assign_to_bunny(modeladmin, request, queryset):  # type: ignore
+def assign_to_bunny(modeladmin, request, queryset):
     updated = queryset.update(house=Student.House.BUNNY)
     modeladmin.message_user(request, f"{updated} student(s) assigned to Bunny house.")
 

@@ -47,6 +47,7 @@ class BlogPostDetailView(DetailView):
     """Detail view for a single blog post."""
 
     model = BlogPost
+    object: BlogPost
     template_name = "weblog/blogpost_detail.html"
     context_object_name = "post"
 
@@ -152,6 +153,7 @@ class BlogPostUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     def test_func(self) -> bool:
         """Only the creator can edit, and only while unpublished."""
         post = self.get_object()
+        assert isinstance(post, BlogPost)
         user = self.request.user
         return post.creator == user and not post.published
 
@@ -163,6 +165,7 @@ class BlogPostUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
 
         # Authenticated users who fail test get 404
         post = self.get_object()
+        assert isinstance(post, BlogPost)
         if post.published:
             messages.error(
                 self.request,

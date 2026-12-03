@@ -431,7 +431,7 @@ def _export_row(student: Student, class_columns: dict[int, str]) -> dict[str, st
     """
     registration = getattr(student, "registration", None)
     account_email = student.user.email if student.user is not None else ""
-    enrolled = {course.pk for course in student.enrolled_courses.all()}  # type: ignore[attr-defined]
+    enrolled = {course.pk for course in student.enrolled_courses.all()}  # ty: ignore[missing-attribute]
     return {
         "airtable_name": student.airtable_name,
         "username": student.user.username if student.user is not None else "",
@@ -444,7 +444,7 @@ def _export_row(student: Student, class_columns: dict[int, str]) -> dict[str, st
         "classes": "; ".join(
             class_columns[pk] for pk in class_columns if pk in enrolled
         ),
-        "house": student.get_house_display(),  # type: ignore[attr-defined]
+        "house": student.get_house_display(),
         **{
             header: "1" if pk in enrolled else "0"
             for pk, header in class_columns.items()
@@ -531,6 +531,7 @@ class CourseDetailView(UserPassesTestMixin, DetailView):
     """
 
     model = Course
+    object: Course
     template_name = "courses/course_detail.html"
     context_object_name = "course"
 
@@ -541,6 +542,7 @@ class CourseDetailView(UserPassesTestMixin, DetailView):
         assert isinstance(self.request.user, User)
 
         course = self.get_object()
+        assert isinstance(course, Course)
 
         # Reading a course and editing it are different questions: any staff
         # member may look at any course, while ``is_managed_by`` is narrower.
@@ -611,13 +613,16 @@ class CourseUpdateView(UserPassesTestMixin, UpdateView):
     """
 
     model = Course
+    object: Course
     form_class = CourseUpdateForm
     template_name = "courses/course_update.html"
     context_object_name = "course"
 
     def test_func(self) -> bool:
         """Check whether this user may edit the course."""
-        return self.get_object().is_managed_by(self.request.user)
+        course = self.get_object()
+        assert isinstance(course, Course)
+        return course.is_managed_by(self.request.user)
 
     def get_success_url(self) -> str:
         """Redirect back to the course detail page after successful update."""
@@ -801,7 +806,7 @@ def _calendar_events(
 
     for meeting in meetings:
         is_club: bool = meeting.course.is_club
-        is_mine: bool = meeting.is_mine  # type: ignore[attr-defined]
+        is_mine: bool = meeting.is_mine  # ty: ignore[missing-attribute]
         if not is_club and not is_mine:
             continue
         if is_mine:
@@ -987,6 +992,7 @@ class GlobalEventDetailView(UserPassesTestMixin, DetailView):
         assert isinstance(self.request.user, User)
 
         event = self.get_object()
+        assert isinstance(event, GlobalEvent)
 
         # Staff users have access to everything
         if self.request.user.is_staff:

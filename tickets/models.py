@@ -75,7 +75,7 @@ class Ticket(models.Model):
         blank=True, help_text="Notes for staff; students do not see these."
     )
 
-    objects: ClassVar[TicketQuerySet] = TicketQuerySet.as_manager()  # type: ignore[assignment]
+    objects: ClassVar[TicketQuerySet] = TicketQuerySet.as_manager()
 
     def __str__(self) -> str:
         return f"{self.title} ({self.student})"
@@ -91,7 +91,7 @@ class Ticket(models.Model):
     def discord_username(self) -> str:
         """The asker's Discord handle, empty if they never registered."""
         try:
-            return self.student.registration.discord_username
+            return self.student.registration.discord_username  # ty: ignore[missing-attribute]
         except StudentRegistration.DoesNotExist:
             return ""
 
@@ -104,7 +104,7 @@ class Ticket(models.Model):
 
     def resolve(self, user: AbstractBaseUser) -> None:
         self.resolved_at = timezone.now()
-        self.resolved_by = user  # type: ignore[assignment]
+        self.resolved_by = user
 
     def unresolve(self) -> None:
         self.resolved_at = None

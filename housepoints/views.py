@@ -47,17 +47,14 @@ def leaderboard(request: HttpRequest, slug: str | None = None) -> HttpResponse:
         student = None
 
     totals_by_house = Award.objects.for_semester(semester).totals_by_house()
-    leaderboard_data = sorted(
-        (
-            {
-                "house": house.value,
-                "house_display": house.label,
-                "total_points": totals_by_house[house.value],
-            }
-            for house in Student.House
-        ),
-        key=lambda entry: -entry["total_points"],
-    )
+    leaderboard_data = [
+        {
+            "house": house.value,
+            "house_display": house.label,
+            "total_points": totals_by_house[house.value],
+        }
+        for house in sorted(Student.House, key=lambda h: -totals_by_house[h.value])
+    ]
 
     # Get all semesters with any scores for navigation
     semesters = Semester.objects.filter(
@@ -136,7 +133,7 @@ class BulkAwardView(UserPassesTestMixin, View):
 
     def test_func(self) -> bool:
         """Only staff can access this view."""
-        return self.request.user.is_staff  # type: ignore[attr-defined]
+        return self.request.user.is_staff
 
     def get(self, request: HttpRequest) -> HttpResponse:
         """Display the bulk award form."""
@@ -293,7 +290,7 @@ class SingleAwardForm(forms.ModelForm):
             "description": "Optional description for this award",
         }
 
-    def __init__(self, *args, **kwargs):  # type: ignore[no-untyped-def]
+    def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         # Make house required for single awards
         self.fields["house"].required = True
@@ -309,9 +306,9 @@ class SingleAwardView(UserPassesTestMixin, CreateView):
 
     def test_func(self) -> bool:
         """Only staff can access this view."""
-        return self.request.user.is_staff  # type: ignore[attr-defined]
+        return self.request.user.is_staff
 
-    def get_context_data(self, **kwargs):  # type: ignore[no-untyped-def]
+    def get_context_data(self, **kwargs):
         """Add semester and default points to context."""
         context = super().get_context_data(**kwargs)
         context["semester"] = Semester.current()
@@ -321,7 +318,7 @@ class SingleAwardView(UserPassesTestMixin, CreateView):
             context["default_points"] = Award.DEFAULT_POINTS
         return context
 
-    def form_valid(self, form):  # type: ignore[no-untyped-def]
+    def form_valid(self, form):
         """Set semester, awarded_by, and default points if needed."""
         semester = Semester.current()
         if semester is None:
@@ -342,7 +339,7 @@ class SingleAwardView(UserPassesTestMixin, CreateView):
         messages.success(
             self.request,
             f"Successfully awarded {form.instance.points} points to "
-            f"{form.instance.get_house_display()}!",  # type: ignore[attr-defined]
+            f"{form.instance.get_house_display()}!",
         )
         return response
 
@@ -368,7 +365,7 @@ def my_awards(request: HttpRequest) -> HttpResponse:
             "house": Student.House(student.house).label
             if student.house
             else "Unassigned",
-            "total": student.total_points or 0,  # type: ignore[attr-defined]
+            "total": student.total_points or 0,  # ty: ignore[missing-attribute]
         }
         for student in student_records
     ]
@@ -396,13 +393,13 @@ class AttendanceBulkForm(forms.Form):
         help_text="Description for the attendance awards",
     )
 
-    def __init__(self, *args, user=None, **kwargs):  # type: ignore[no-untyped-def]
+    def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
         # Courses in a semester that has not ended. The default below picked
         # from exactly this set already, so anything narrower left the dropdown
         # empty while still preselecting a course.
         courses = Course.objects.classes().unfinished()
-        self.fields["course"].queryset = courses.select_related(  # type: ignore[attr-defined]
+        self.fields["course"].queryset = courses.select_related(  # ty: ignore[missing-attribute]
             "semester"
         )
 
@@ -453,7 +450,7 @@ def house_detail(request: HttpRequest, slug: str, house: str) -> HttpResponse:
     ]
 
     # Calculate grand total
-    grand_total = sum(c["total_points"] for c in category_data)
+    grand_total = sum(entry["total_points"] or 0 for entry in category_totals)
 
     house_display = Student.House(house).label
 
@@ -555,11 +552,11 @@ class AttendanceBulkView(UserPassesTestMixin, View):
 
     def test_func(self) -> bool:
         """Only staff can access this view."""
-        return self.request.user.is_staff  # type: ignore[attr-defined]
+        return self.request.user.is_staff
 
     def get(self, request: HttpRequest) -> HttpResponse:
         """Display the attendance bulk award form."""
-        form = AttendanceBulkForm(user=request.user)  # type: ignore[arg-type]
+        form = AttendanceBulkForm(user=request.user)
 
         return render(
             request,
@@ -574,7 +571,7 @@ class AttendanceBulkView(UserPassesTestMixin, View):
 
     def post(self, request: HttpRequest) -> HttpResponse:
         """Process attendance bulk award creation."""
-        form = AttendanceBulkForm(request.POST, user=request.user)  # type: ignore[arg-type]
+        form = AttendanceBulkForm(request.POST, user=request.user)
 
         # Check if this is a "load students" action or the final submission
         if "load_students" in request.POST:
@@ -603,7 +600,7 @@ class AttendanceBulkView(UserPassesTestMixin, View):
             form_data = request.POST.copy()
             if not form_data.get("description"):
                 form_data["description"] = default_description
-            updated_form = AttendanceBulkForm(form_data, user=request.user)  # type: ignore[arg-type]
+            updated_form = AttendanceBulkForm(form_data, user=request.user)
 
             points = Award.class_attendance_points(course, students)
             students_with_counts = [
@@ -697,7 +694,7 @@ class AttendanceBulkView(UserPassesTestMixin, View):
             request,
             "housepoints/attendance_bulk.html",
             {
-                "form": AttendanceBulkForm(user=request.user),  # type: ignore[arg-type]
+                "form": AttendanceBulkForm(user=request.user),
                 "results": results,
                 "students": [],
                 "selected_course": None,

@@ -25,7 +25,7 @@ class MeetingChoiceField(forms.ModelChoiceField):
         return f"{obj.course.name} — {when:%a %b %-d, %-I:%M %p %Z}"
 
 
-class TicketForm(forms.ModelForm):  # type: ignore[type-arg]
+class TicketForm(forms.ModelForm):
     meeting = MeetingChoiceField(
         queryset=CourseMeeting.objects.none(),
         required=False,
@@ -51,10 +51,10 @@ class TicketForm(forms.ModelForm):  # type: ignore[type-arg]
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
-        self.fields["meeting"].queryset = meeting_choices()  # type: ignore[attr-defined]
+        self.fields["meeting"].queryset = meeting_choices()  # ty: ignore[missing-attribute]
 
 
-class TicketReviewForm(forms.ModelForm):  # type: ignore[type-arg]
+class TicketReviewForm(forms.ModelForm):
     """What staff may change on a ticket: whether it is done, and their notes."""
 
     resolved = forms.BooleanField(required=False, label="Mark as resolved")

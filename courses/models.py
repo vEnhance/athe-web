@@ -67,7 +67,7 @@ class Semester(models.Model):
         "students on the dashboard while they wait on class and house assignments.",
     )
 
-    objects: ClassVar[SemesterQuerySet] = SemesterQuerySet.as_manager()  # type: ignore[assignment]
+    objects: ClassVar[SemesterQuerySet] = SemesterQuerySet.as_manager()
 
     def __str__(self) -> str:
         return self.name
@@ -287,7 +287,7 @@ class Course(models.Model):
         default=False, help_text="Whether to send Discord reminders."
     )
 
-    objects: ClassVar[CourseQuerySet] = CourseQuerySet.as_manager()  # type: ignore[assignment]
+    objects: ClassVar[CourseQuerySet] = CourseQuerySet.as_manager()
 
     def __str__(self) -> str:
         return f"{self.name} ({self.semester.name})"
@@ -497,7 +497,7 @@ class CourseMeeting(models.Model):
         help_text="When the Discord reminder for this meeting was sent, if ever.",
     )
 
-    objects: ClassVar[CourseMeetingQuerySet] = CourseMeetingQuerySet.as_manager()  # type: ignore[assignment]
+    objects: ClassVar[CourseMeetingQuerySet] = CourseMeetingQuerySet.as_manager()
 
     def __str__(self) -> str:
         return f"{self.course.name} - {self.title} ({self.start_time})"
@@ -539,7 +539,7 @@ class GlobalEvent(models.Model):
         blank=True, help_text="Optional link (e.g. Zoom meeting link)."
     )
 
-    objects: ClassVar[GlobalEventQuerySet] = GlobalEventQuerySet.as_manager()  # type: ignore[assignment]
+    objects: ClassVar[GlobalEventQuerySet] = GlobalEventQuerySet.as_manager()
 
     def __str__(self) -> str:
         return f"{self.title} ({self.start_time})"

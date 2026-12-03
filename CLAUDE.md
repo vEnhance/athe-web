@@ -20,7 +20,7 @@ Run `make help` to see all available commands:
 - `make runserver` - Development server (`runserver_plus`)
 - `make migrate` / `make migrations` - Apply / create migrations
 - `make fmt` - Run every prek hook over all files
-- `make check` - Django checks, template validation, missing-migration check, pyright
+- `make check` - Django checks, template validation, missing-migration check, ty
 - `make test` - `pytest -n auto`
 - `make ci` - fmt + check + test
 
@@ -71,12 +71,23 @@ them in `pyproject.toml` too would just drift out of sync. Run them via `make fm
 `uv run`. Their configuration still lives in `pyproject.toml` (`[tool.ruff]`,
 `[tool.djlint]`, `[tool.codespell]`) and `rumdl.toml`, which the hooks read.
 
+The type checker **ty** is the exception. It reads the installed packages, so its version
+belongs in `uv.lock` beside theirs: it is a dev dependency, run by `make check`.
+
 ## Code Quality
 
 ### Type Checking
 
-pyright in basic mode, configured in `pyproject.toml`. Migrations, tests, and `apps.py` are
-excluded. Add type hints to new code and run `make check` to verify.
+ty, configured under `[tool.ty]` in `pyproject.toml` and run by `make check`. Migrations
+and tests are excluded. Add type hints to new code.
+
+- Stubs come from `django-types`, not `django-stubs`; ty reads model field types from them,
+  but not reverse relations, so declare those on the model by hand
+  (`courses: "RelatedManager[Course]"`, importing from `django.db.models.manager`)
+- Class-based views are not generic in `django-types`: annotate `object: Foo` on the view
+  and narrow `self.get_object()` with `assert isinstance` where the model type matters
+- Suppress with `# ty: ignore[rule]`; mypy-style `# type: ignore[code]` is not honored
+- `typings/` holds local stubs for untyped packages (currently `markdownfield`)
 
 ### Linting and Formatting
 

@@ -1,4 +1,4 @@
-from typing import ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
 from django.contrib.auth.base_user import AbstractBaseUser
 from django.contrib.auth.models import AnonymousUser, User
@@ -8,6 +8,11 @@ from markdownfield.models import MarkdownField, RenderedMarkdownField
 
 from atheweb.fields import DownscaledImageField
 from atheweb.validators import VALIDATOR_WITH_FIGURES
+
+if TYPE_CHECKING:
+    from django.db.models.manager import RelatedManager
+
+    from courses.models import Course
 
 
 class ApplyPSet(models.Model):
@@ -74,6 +79,8 @@ class StaffPhotoListingQuerySet(models.QuerySet["StaffPhotoListing"]):
 class StaffPhotoListing(models.Model):
     """Staff member photo listing with biography."""
 
+    courses: RelatedManager[Course]
+
     class Category(models.TextChoices):
         BOARD = "board", "Board"
         INSTRUCTOR = "instructor", "Current Instructors"
@@ -139,7 +146,7 @@ class StaffPhotoListing(models.Model):
 
     objects: ClassVar[StaffPhotoListingQuerySet] = (
         StaffPhotoListingQuerySet.as_manager()
-    )  # type: ignore[assignment]
+    )
 
     class Meta:
         ordering = ["category", "-ordering", "display_name"]

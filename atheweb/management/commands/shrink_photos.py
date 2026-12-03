@@ -48,7 +48,7 @@ def format_bytes(size: int) -> str:
 class Command(BaseCommand):
     help = "Re-encode uploaded images down to the size they display at"
 
-    def add_arguments(self, parser):  # type: ignore[no-untyped-def]
+    def add_arguments(self, parser):
         parser.add_argument(
             "--dry-run",
             action="store_true",

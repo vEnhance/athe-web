@@ -7,12 +7,8 @@ body here keeps the production logs readable.
 
 from collections.abc import Callable
 
-from django.http import (
-    HttpRequest,
-    HttpResponse,
-    HttpResponseBase,
-    StreamingHttpResponse,
-)
+from django.http import HttpRequest, HttpResponse, StreamingHttpResponse
+from django.http.response import HttpResponseBase
 
 type GetResponse = Callable[[HttpRequest], HttpResponseBase]
 
@@ -35,5 +31,5 @@ class DropNoBodyContentMiddleware:
             if isinstance(response, StreamingHttpResponse):
                 response.streaming_content = []
             elif isinstance(response, HttpResponse):
-                response.content = b""
+                response.content = b""  # ty: ignore[invalid-assignment]
         return response
