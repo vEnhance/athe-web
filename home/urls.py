@@ -33,7 +33,7 @@ urlpatterns = [
     path(
         "alumapp/",
         RedirectView.as_view(
-            url="https://airtable.com/appwf8ufVUaTcmwgG/shrBEeUxfFAvF3lY2",
+            url="https://airtable.com/appwf8ufVUaTcmwgG/shrkLr7I7xj8qGsSs",
             permanent=False,
         ),
         name="alumapp",
