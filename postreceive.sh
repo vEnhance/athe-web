@@ -4,8 +4,8 @@
 
 set -euo pipefail
 
-export OPENSSL_DIR=/usr   # see NFS.md
-export CARGO_BUILD_JOBS=1 # see NFS.md
+export OPENSSL_DIR=/usr   # see docs/NFS.md
+export CARGO_BUILD_JOBS=1 # see docs/NFS.md
 
 TARGET=/home/protected/atheweb/
 mkdir -p "$TARGET"

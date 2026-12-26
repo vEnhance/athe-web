@@ -1,8 +1,8 @@
 # Development Notes
 
 Notes and decisions for the athe-web project. See [README.md](README.md) for first-time
-setup, [OAUTH_SETUP.md](OAUTH_SETUP.md) for OAuth credentials, and [NFS.md](NFS.md) for
-deployment.
+setup, [docs/OAUTH_SETUP.md](docs/OAUTH_SETUP.md) for OAuth credentials, and
+[docs/NFS.md](docs/NFS.md) for deployment.
 
 ## Project Setup
 
@@ -180,7 +180,7 @@ hand anyway, so anything generated is wasted effort.
 
 ## Deployment
 
-Deployed to NearlyFreeSpeech; see [NFS.md](NFS.md).
+Deployed to NearlyFreeSpeech; see [docs/NFS.md](docs/NFS.md).
 
 - `deploy.sh` - Pushes main to the `production` remote (refuses unless local main matches
   origin/main)
