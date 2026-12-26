@@ -34,7 +34,7 @@ class HistoryEntryAdmin(admin.ModelAdmin):
 
 @admin.action(description="Publish selected blog posts")
 def publish_posts(
-    modeladmin: admin.ModelAdmin[BlogPost],
+    modeladmin: admin.ModelAdmin,
     request: HttpRequest,
     queryset: QuerySet[BlogPost],
 ) -> None:
@@ -44,7 +44,7 @@ def publish_posts(
 
 @admin.action(description="Unpublish selected blog posts")
 def unpublish_posts(
-    modeladmin: admin.ModelAdmin[BlogPost],
+    modeladmin: admin.ModelAdmin,
     request: HttpRequest,
     queryset: QuerySet[BlogPost],
 ) -> None:

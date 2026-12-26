@@ -144,7 +144,7 @@ class StaffPhotoListing(models.Model):
         help_text="GitHub username",
     )
 
-    objects: ClassVar[StaffPhotoListingQuerySet] = (
+    objects: ClassVar[StaffPhotoListingQuerySet] = (  # ty: ignore[invalid-assignment]
         StaffPhotoListingQuerySet.as_manager()
     )
 

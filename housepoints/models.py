@@ -109,7 +109,7 @@ class Award(models.Model):
     )
     created_at = models.DateTimeField(auto_now_add=True)
 
-    objects: ClassVar[AwardQuerySet] = AwardQuerySet.as_manager()
+    objects: ClassVar[AwardQuerySet] = AwardQuerySet.as_manager()  # ty: ignore[invalid-assignment]
 
     def __str__(self) -> str:
         if self.student:

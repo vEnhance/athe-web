@@ -491,7 +491,7 @@ def _responses_payload(semester: Semester) -> dict[str, Any]:
         "quiz_questions": {
             name: {
                 "question": str(quiz.fields[name].label),
-                "choices": dict(quiz.fields[name].choices),
+                "choices": dict(quiz.fields[name].choices),  # ty: ignore[missing-attribute]
             }
             for name in QUIZ_FIELDS
         },

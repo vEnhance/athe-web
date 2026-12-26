@@ -75,7 +75,7 @@ class Ticket(models.Model):
         blank=True, help_text="Notes for staff; students do not see these."
     )
 
-    objects: ClassVar[TicketQuerySet] = TicketQuerySet.as_manager()
+    objects: ClassVar[TicketQuerySet] = TicketQuerySet.as_manager()  # ty: ignore[invalid-assignment]
 
     def __str__(self) -> str:
         return f"{self.title} ({self.student})"

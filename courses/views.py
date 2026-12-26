@@ -759,9 +759,9 @@ def bulk_create_students(request: HttpRequest) -> HttpResponse:
 def _requested_month(request: HttpRequest, today: date) -> tuple[int, int]:
     """Read ?year=&month= from the query string, falling back to this month."""
     try:
-        year = int(request.GET["year"])
-        month = int(request.GET["month"])
-    except KeyError, ValueError:
+        year = int(request.GET.get("year", ""))
+        month = int(request.GET.get("month", ""))
+    except ValueError:
         return today.year, today.month
     if not 1 <= month <= 12:
         return today.year, today.month

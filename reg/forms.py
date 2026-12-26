@@ -578,7 +578,10 @@ class SortingStepForm(RegistrationStepForm):
         # choice would just be an unlabelled sixth radio button.
         for name in QUIZ_FIELDS:
             field = self.fields[name]
-            field.choices = [choice for choice in field.choices if choice[0]]
+            choices = field.choices  # ty: ignore[missing-attribute]
+            field.choices = [  # ty: ignore[missing-attribute]
+                choice for choice in choices if choice[0]
+            ]
 
     def quiz_fields(self) -> list[Any]:
         """The sorting questions as bound fields, for the template to loop over."""
@@ -740,7 +743,7 @@ class AssignmentUploadForm(forms.Form):
             assignments.append(Assignment(student, assigned, house))
 
         if errors:
-            raise forms.ValidationError(errors)  # ty: ignore[invalid-argument-type]
+            raise forms.ValidationError(errors)
 
         cleaned["assignments"] = assignments
         return cleaned

@@ -133,7 +133,7 @@ class BulkAwardView(UserPassesTestMixin, View):
 
     def test_func(self) -> bool:
         """Only staff can access this view."""
-        return self.request.user.is_staff
+        return isinstance(self.request.user, User) and self.request.user.is_staff
 
     def get(self, request: HttpRequest) -> HttpResponse:
         """Display the bulk award form."""
@@ -306,7 +306,7 @@ class SingleAwardView(UserPassesTestMixin, CreateView):
 
     def test_func(self) -> bool:
         """Only staff can access this view."""
-        return self.request.user.is_staff
+        return isinstance(self.request.user, User) and self.request.user.is_staff
 
     def get_context_data(self, **kwargs):
         """Add semester and default points to context."""
@@ -552,7 +552,7 @@ class AttendanceBulkView(UserPassesTestMixin, View):
 
     def test_func(self) -> bool:
         """Only staff can access this view."""
-        return self.request.user.is_staff
+        return isinstance(self.request.user, User) and self.request.user.is_staff
 
     def get(self, request: HttpRequest) -> HttpResponse:
         """Display the attendance bulk award form."""

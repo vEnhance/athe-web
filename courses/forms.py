@@ -172,7 +172,7 @@ class BulkStudentCreationForm(forms.Form):
                 names.append(name)
 
         if errors:
-            raise forms.ValidationError(errors)  # ty: ignore[invalid-argument-type]
+            raise forms.ValidationError(errors)
 
         cleaned["students"] = names
         return cleaned

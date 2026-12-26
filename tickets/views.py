@@ -34,7 +34,7 @@ class StaffOnlyMixin(LoginRequiredMixin, UserPassesTestMixin):
     request: HttpRequest
 
     def test_func(self) -> bool:
-        return self.request.user.is_staff
+        return isinstance(self.request.user, User) and self.request.user.is_staff
 
     def handle_no_permission(self) -> HttpResponseBase:
         if not self.request.user.is_authenticated:
