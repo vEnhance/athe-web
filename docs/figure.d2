@@ -1,0 +1,50 @@
+vars: {
+  d2-config: {
+    layout-engine: tala
+    theme: 102
+  }
+}
+
+computer: {
+  icon: https://icons.d2lang.com/tech%2Flaptop.svg
+  label: Your Computer
+  top: 0
+  left: 400
+  icon.near: outside-top-center
+}
+github: {
+  icon: https://icons.d2lang.com/social%2F039-github.svg
+  label: vEnhance/athe-web\n(GitHub)
+  top: 0
+  left: 0
+  icon.near: outside-top-left
+}
+prod: {
+  label: NFSN machine
+  repo: {
+    label: /home/private/atheweb.git
+  }
+  top: 170
+  left: 660
+  protected: {
+    label: "/home/protected/atheweb\n/home/public/{media,static}"
+  }
+  repo -> protected: post-receive hook
+}
+
+computer -> github: git push
+github -> computer: git pull
+
+computer -> prod.repo: git push production main
+computer -> prod: direct SSH {
+  style: {
+    stroke-dash: 3
+  }
+}
+url: {
+  label: "Visitors"
+  shape: person
+  top: 210
+  left: 70
+}
+url -> prod.protected: "Web browser to https://athemath.org"
