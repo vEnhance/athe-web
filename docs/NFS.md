@@ -51,11 +51,46 @@ error: could not compile `syn` (lib)
 ```
 
 That's why we have `export CARGO_BUILD_JOBS=1` above. The build takes a few minutes
-but only happens once per `nh3` version: uv caches the wheel it produces, so later
-deploys reuse it. If a deploy fails this way after a dependency bump, run
+but normally only happens once per `nh3` version: uv caches the wheel it produces, so
+later deploys reuse it (until uv or the OS is upgraded, see below).
+If a deploy fails this way after a dependency bump, run
 `CARGO_BUILD_JOBS=1 uv sync --all-extras --no-dev -v`
 by hand as the `atheweb` user to warm the cache, then re-run the hook.
 Don't `uv cache clean`; it throws away the built wheels.
+
+## Gotcha: NFSN upgrades Python or uv
+
+Both `python3.14` and `uv` live in `/usr/local/bin`, so NFSN can upgrade them under us:
+
+- A new Python patch version makes `uv sync` recreate `.venv`, which can fail with
+  `failed to remove directory ... Directory not empty`, probably because the daemon
+  is still using it.
+- A new uv version may change its cache format and ignore every wheel it built before.
+  Recompiling everything took 18 minutes in December 2026.
+
+So keep copies of the compiled wheels in `~/wheels`, outside uv's cache, by running
+`./backup-wheels.sh` after a deploy that compiled something.
+
+To recover, stop the `django` daemon in the NFSN web interface, then:
+
+```bash
+cd /home/protected/atheweb
+./restore-wheels.sh # moves .venv to .venv.old and makes a new one
+./postreceive.sh
+```
+
+The last line of `postreceive.sh` may complain that the daemon is stopped; that's fine.
+Start the daemon again (a HUP is not enough, since the gunicorn master would keep
+running the old Python), check the site, and delete `.venv.old`.
+
+Anything missing from `~/wheels`, or older there than in `uv.lock`, gets compiled by
+`postreceive.sh` as usual.
+
+This does not help when NFSN upgrades the OS. Wheels are tagged with the exact FreeBSD
+version, such as `freebsd_15_2_nfsn_p2`, and uv ignores any whose tag does not match the
+current system. Even a patch-level bump probably means recompiling everything, so run
+`./backup-wheels.sh` again afterwards. If `restore-wheels.sh` fails because no saved
+wheel matches, `.venv` has already been replaced, so just run `./postreceive.sh`.
 
 ## Gotchas: permission issues on protected/
 
